@@ -23,6 +23,7 @@ import { common } from '../i18n/common';
 import { absoluteUrl, alternates, htmlLang, locales, ogLocale } from '../i18n/config';
 import type { Locale } from '../i18n/config';
 import { SITE_NAME, serializeJsonLd } from '../lib/seo';
+import { ANALYTICS_ACTIVE } from '../../site.config.mjs';
 import { fontFaceCss, preloadFonts } from './fonts';
 
 interface Props {
@@ -89,6 +90,17 @@ const fontFaces = `${stamp}\n${fontFaceCss(locale)}\n`;
 // (dark) stays. Keep it tiny and dependency-free; the key and the three
 // values are the same as in src/scripts/theme.ts.
 const bootScript = `(function(){var d=document.documentElement;d.setAttribute("data-js","");try{var t=localStorage.getItem("perpmath-theme");if(t==="light"||t==="dark"||t==="system")d.setAttribute("data-theme",t)}catch(e){}})();`;
+
+// Measurement, only while ANALYTICS_ACTIVE: the queue Vercel's script reads,
+// and one listener that sends a click on a call to action as an event. An
+// exit to Bybit is named "exit", an internal action "cta"; both say which
+// action it was (data-cta, set by Cta.astro) and where it leads.
+const analyticsBoot =
+  "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};" +
+  "document.addEventListener('click',function(e){" +
+  "var a=e.target.closest&&e.target.closest('a[data-cta]');" +
+  "if(a)window.va('event',{name:a.dataset.exit?'exit':'cta'," +
+  "data:{cta:a.dataset.cta+':'+(a.dataset.ctaAction||''),to:a.dataset.exit||a.getAttribute('href')}})});";
 ---
 
 <!doctype html>
@@ -130,6 +142,14 @@ const bootScript = `(function(){var d=document.documentElement;d.setAttribute("d
     </style>
 
     {jsonLdList.map((item) => <script is:inline type="application/ld+json" set:html={serializeJsonLd(item)} />)}
+    {
+      ANALYTICS_ACTIVE && (
+        <>
+          <script is:inline set:html={analyticsBoot} />
+          <script is:inline defer src="/_vercel/insights/script.js" />
+        </>
+      )
+    }
     <slot name="head" />
   </head>
   <body>

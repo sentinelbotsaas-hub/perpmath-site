@@ -50,6 +50,14 @@ export const pages = defineStrings({
       logBody: 'The author keeps a research log on a separate site.',
       logLinkLabel: 'edgeautopsy.com',
     },
+    // Added to /disclosure/ while ANALYTICS_ACTIVE is true in site.config.mjs.
+    measurement: {
+      title: 'Measurement',
+      body: [
+        'Every page loads Vercel Web Analytics to count page views. It sets no cookie and does not follow a visitor from one day to the next.',
+        'A click on a button that leads to a calculator, to the testnet or to Bybit is counted too, together with the page it was on. The site carries no advertising trackers.',
+      ],
+    },
     disclosure: {
       title: 'How perpmath is paid for',
       description:
@@ -147,6 +155,14 @@ export const pages = defineStrings({
       logTitle: '研究紀錄',
       logBody: '作者另外有一個網站，用來放研究紀錄。',
       logLinkLabel: 'edgeautopsy.com',
+    },
+    // Added to /disclosure/ while ANALYTICS_ACTIVE is true in site.config.mjs.
+    measurement: {
+      title: '流量統計',
+      body: [
+        '每個頁面都會載入 Vercel Web Analytics 來計算瀏覽次數。它不寫入 cookie，也不會跨日追蹤同一位訪客。',
+        '按下通往計算機、測試網或 Bybit 的按鈕時，也會記一次點擊，連同當時所在的頁面。站上沒有任何廣告追蹤碼。',
+      ],
     },
     disclosure: {
       title: '本站的收入來源',
