@@ -79,6 +79,8 @@ export function articleLd(
     inLanguage: htmlLang[locale],
     mainEntityOfPage: absoluteUrl(locale, article.path),
     url: absoluteUrl(locale, article.path),
+    // The same 1200x630 picture the page gives as og:image.
+    image: `${SITE}/og-${locale}.png`,
     ...(article.keywords?.length ? { keywords: article.keywords.join(', ') } : {}),
     author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl(locale, '/about/') },
     publisher: publisher(),

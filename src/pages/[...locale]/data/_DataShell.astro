@@ -28,7 +28,6 @@ import DataFreshness from '../../../components/ui/DataFreshness.astro';
 import PageContainer from '../../../components/ui/PageContainer.astro';
 import PageHeader from '../../../components/ui/PageHeader.astro';
 import { common } from '../../../i18n/common';
-import { localePath } from '../../../i18n/config';
 import type { Locale } from '../../../i18n/config';
 import { daily } from '../../../i18n/daily';
 import { data } from '../../../i18n/data';
@@ -180,7 +179,7 @@ const liveSymbols = reports.map((r) => {
       pageType="data"
       position="end"
       primary={{ label: c.cta.testnet, exit: 'bybit-testnet' }}
-      secondary={secondary ?? { label: t.common.daily, href: localePath(locale, '/daily/') }}
+      secondary={secondary ?? { label: c.cta.liveAccount, exit: 'bybit' }}
     />
   </PageContainer>
 

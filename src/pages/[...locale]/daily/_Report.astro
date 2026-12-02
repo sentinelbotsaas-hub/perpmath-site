@@ -219,8 +219,9 @@ const others = COINS.filter((entry) => entry.coin !== coin).map((entry) => {
     primary={{ label: c.cta.testnet, exit: 'bybit-testnet' }}
     secondary={
       // The calculator is built for BTCUSDT (its labels, tick size and unit).
-      // Other contracts get no prefilled link until it takes a symbol.
-      symbol === 'BTCUSDT' ? { label: t.calculator, href: calculatorHref } : undefined
+      // Other contracts get no prefilled link until it takes a symbol;
+      // their second action is the live account.
+      symbol === 'BTCUSDT' ? { label: t.calculator, href: calculatorHref } : { label: c.cta.liveAccount, exit: 'bybit' }
     }
   />
 </PageContainer>

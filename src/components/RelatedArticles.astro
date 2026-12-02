@@ -1,5 +1,5 @@
 ---
-// "Related lessons" at the foot of a tool, data, daily or backtest page.
+// "Related lessons" at the foot of a tool, data, daily, backtest or article page.
 // Driven by src/lib/related.ts; renders nothing when no listed lesson exists
 // in this locale. Base.astro places it at the end of <main> on every page.
 // At most MAX_RELATED lessons are shown: the first ones of the page's list
@@ -9,7 +9,7 @@ import { localePath } from '../i18n/config';
 import type { Locale } from '../i18n/config';
 import { toHans } from '../i18n/hans';
 import { articlePath, getArticlesFor } from '../lib/articles';
-import { MAX_RELATED, relatedSlugs } from '../lib/related';
+import { MAX_RELATED, relatedLessonSlugs, relatedSlugs } from '../lib/related';
 import ArticleCard from './ui/ArticleCard.astro';
 
 interface Props {
@@ -18,8 +18,25 @@ interface Props {
 }
 
 const { locale, path } = Astro.props;
-const slugs = relatedSlugs(path);
-const all = slugs.length > 0 ? await getArticlesFor(locale) : [];
+// An article has no entry in the map: its lessons are worked out from the
+// tags of the lessons released in this locale.
+const lesson = path.match(/^\/learn\/([^/]+)\/$/)?.[1];
+const mapped = relatedSlugs(path);
+const all = lesson || mapped.length > 0 ? await getArticlesFor(locale) : [];
+// A Chinese lesson also carries the tags of its English version, when that is
+// released: English tags split into words, Chinese ones mostly do not, and
+// the same slug is the same lesson.
+const english = lesson && locale !== 'en' ? await getArticlesFor('en') : [];
+const slugs = lesson
+  ? relatedLessonSlugs(
+      lesson,
+      all.map(({ entry: { data } }) => ({
+        slug: data.slug,
+        tags: [...data.tags, ...(english.find((e) => e.entry.data.slug === data.slug)?.entry.data.tags ?? [])],
+        category: data.category,
+      })),
+    )
+  : mapped;
 const items = slugs.flatMap((slug) => all.filter((a) => a.entry.data.slug === slug)).slice(0, MAX_RELATED);
 // The generated Simplified articles keep the Traditional `category` (the
 // generator copies that field as it is), so it is converted here.
