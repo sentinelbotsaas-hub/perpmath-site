@@ -4,7 +4,7 @@
   "baseCoin": "SOL",
   "category": "linear",
   "reportDate": "2026-12-01",
-  "fetchedAt": "2026-12-02T12:38:52.537Z",
+  "fetchedAt": "2026-12-02T13:08:07.480Z",
   "source": "Bybit public API v5 (no API key)",
   "endpoints": {
     "dailyKlines": "https://api.bybit.com/v5/market/kline?category=linear&symbol=SOLUSDT&interval=D&limit=130",
@@ -398,13 +398,13 @@
     "longShortChange7d": -0.08866340990824417
   },
   "atFetch": {
-    "time": "2026-12-02T12:38:50.798Z",
-    "lastPrice": 72.46,
-    "markPrice": 72.465,
-    "fundingRate": 0.00000398,
+    "time": "2026-12-02T13:08:05.841Z",
+    "lastPrice": 72.16,
+    "markPrice": 72.145,
+    "fundingRate": 0,
     "nextFundingTime": "2026-12-02T16:00:00.000Z",
-    "openInterest": 5270970.8,
-    "openInterestValue": 381960899.02
+    "openInterest": 5276952.8,
+    "openInterestValue": 380705759.76
   },
   "history": {
     "daily": [

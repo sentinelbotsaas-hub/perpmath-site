@@ -4,7 +4,7 @@
   "baseCoin": "BTC",
   "category": "linear",
   "reportDate": "2026-12-01",
-  "fetchedAt": "2026-12-02T12:38:47.310Z",
+  "fetchedAt": "2026-12-02T13:08:02.313Z",
   "source": "Bybit public API v5 (no API key)",
   "endpoints": {
     "dailyKlines": "https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=D&limit=130",
@@ -398,13 +398,13 @@
     "longShortChange7d": -0.06456423308104675
   },
   "atFetch": {
-    "time": "2026-12-02T12:38:45.642Z",
-    "lastPrice": 59989.6,
-    "markPrice": 59991.8,
+    "time": "2026-12-02T13:08:00.663Z",
+    "lastPrice": 59847.8,
+    "markPrice": 59847.81,
     "fundingRate": 0.0001,
     "nextFundingTime": "2026-12-02T16:00:00.000Z",
-    "openInterest": 70571.316,
-    "openInterestValue": 4233700275.21
+    "openInterest": 70549.389,
+    "openInterestValue": 4222226428.49
   },
   "history": {
     "daily": [
