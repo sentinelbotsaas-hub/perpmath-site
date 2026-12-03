@@ -8,8 +8,10 @@ import { defineStrings } from './strings';
 export const drawdown = defineStrings({
   en: {
     title: 'Drawdown calculator',
+    // The <title>. The heading on the page stays `title`.
+    metaTitle: 'Drawdown calculator for trading: gain needed to recover',
     description:
-      'See what gain it takes to recover from a drawdown, and how much capital a losing streak leaves. Enter a drawdown, or a streak and a risk per trade. Bars drawn to scale.',
+      'For a trading account: the gain it takes to recover from a drawdown, what a losing streak leaves at your risk per trade, and how maximum drawdown is measured.',
     lede: 'What gain it takes to get back to where you started, from a drawdown or from a losing streak.',
     noscript:
       'The calculator needs JavaScript. What you see is the result for a 50% drawdown; the formula, the table and the examples below can be done on paper.',
@@ -114,12 +116,35 @@ export const drawdown = defineStrings({
         text: 'A larger risk per trade makes the next losing streak deeper. {n} losses in a row leave {remaining} of the capital at {risk} per trade and {remainingDouble} at {riskDouble}.',
       },
     ],
+    // Its own section. Every figure is computed on the page from the balances listed there.
+    maxdd: {
+      title: 'Maximum drawdown',
+      intro:
+        'Maximum drawdown is the largest fall from a high to a later low over a whole record of balances. It is measured from the highest balance reached so far, not from the starting balance, so an account can be above its start and still be in a drawdown.',
+      formula:
+        'drawdown at a point = (highest balance so far − balance) ÷ highest balance so far\nmaximum drawdown = the largest drawdown at any point',
+      label: 'Drawdown at each balance',
+      caption: 'An illustration with round balances in USDT, not a real account. Each row is measured against the highest balance up to that row.',
+      colBalance: 'Balance',
+      colPeak: 'Highest so far',
+      colDrawdown: 'Drawdown',
+      result:
+        'The maximum drawdown of this record is {max}, the fall from {peak} to {trough}, even though the record ends at {last}, above where it started. Getting from {trough} back to {peak} takes a gain of {needed}, the figure the calculator above shows for a drawdown of {max}.',
+      uses: 'A backtest reports this number because it is the worst stretch a trader would have had to sit through. It depends on the period tested: extending the record can only leave the maximum drawdown the same or make it deeper.',
+      backtests: 'Every backtest on this site lists its maximum drawdown',
+      backtestsText: ', next to the return it came with.',
+      items: [
+        { slug: 'risk-of-ruin-calculator', text: ': the probability of reaching a drawdown of a depth you choose, from a win rate and a risk per trade.' },
+        { slug: 'position-size-calculator', text: ': the position that keeps one loss to the risk per trade you entered above.' },
+      ],
+    },
     allTools: 'All calculators',
   },
   'zh-hant': {
     title: '回撤計算機',
+    metaTitle: '回撤計算機：回本要賺多少、最大回撤怎麼算',
     description:
-      '算出回撤之後要賺多少才能回本，以及連續虧損之後還剩多少資金。輸入回撤百分比，或是連虧次數加上單筆風險，結果會用照比例的橫條畫出來。',
+      '給交易帳戶用的回撤計算機：算出回撤之後要賺多少才能回本、照你的單筆風險連續虧損後還剩多少資金，並說明最大回撤怎麼算。結果用照比例的橫條畫出來。',
     lede: '不管是一次回撤還是連續虧損，算出要賺多少才能回到原點。',
     noscript: '這個計算機需要 JavaScript。現在看到的是回撤 50% 的結果；下方的公式、表格和例題可以自己用紙筆算。',
     fields: {
@@ -214,6 +239,26 @@ export const drawdown = defineStrings({
         text: '單筆風險放大，下一次連虧的回撤也會更深。同樣連虧 {n} 筆，單筆風險 {risk} 時資金剩下 {remaining}，{riskDouble} 時只剩 {remainingDouble}。',
       },
     ],
+    maxdd: {
+      title: '最大回撤',
+      intro:
+        '最大回撤是整段餘額紀錄裡，從高點到之後的低點跌得最深的那一次。它從「到目前為止的最高餘額」算起，不看起始資金，所以帳戶就算比一開始多，也可能正在回撤。',
+      formula: '某一點的回撤 = （到目前為止的最高餘額 − 當時餘額）÷ 到目前為止的最高餘額\n最大回撤 = 所有回撤裡最大的那一個',
+      label: '每個餘額當時的回撤',
+      caption: '用整數餘額（USDT）舉的例子，不是真實帳戶。每一列都跟到那一列為止的最高餘額比。',
+      colBalance: '餘額',
+      colPeak: '到目前為止的最高餘額',
+      colDrawdown: '回撤',
+      result:
+        '這段紀錄的最大回撤是 {max}，也就是從 {peak} 跌到 {trough} 那一段；最後的餘額 {last} 其實比一開始還多。從 {trough} 回到 {peak} 要賺 {needed}，就是上面的計算機在回撤 {max} 時顯示的數字。',
+      uses: '回測會報這個數字，因為它代表這段期間最難熬的一段。它跟測試期間有關：紀錄拉得更長，最大回撤只會一樣或更深。',
+      backtests: '本站每一份回測都列出最大回撤',
+      backtestsText: '，旁邊是同一段期間的報酬。',
+      items: [
+        { slug: 'risk-of-ruin-calculator', text: '：照你的勝率和單筆風險，帳戶跌到指定回撤深度的機率。' },
+        { slug: 'position-size-calculator', text: '：算出讓一筆虧損剛好等於上面那個單筆風險的倉位大小。' },
+      ],
+    },
     allTools: '所有計算機',
   },
 });

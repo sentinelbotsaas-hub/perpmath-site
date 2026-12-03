@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_STREAK, MIN_REMAINING, capitalAfterStreak, drawdown, recoveryGain, validateDrawdownInput } from './drawdown';
+import { MAX_STREAK, MIN_REMAINING, capitalAfterStreak, drawdown, maxDrawdown, recoveryGain, validateDrawdownInput } from './drawdown';
 import type { DrawdownInput, DrawdownOk } from './drawdown';
 
 // Expected values are worked by hand from
@@ -167,5 +167,17 @@ describe('drawdown, invalid input', () => {
     const r = drawdown({ mode: 'streak', losses: 0, riskPerTrade: 0 });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.issues).toEqual(['losses', 'risk']);
+  });
+});
+
+describe('maxDrawdown', () => {
+  it('measures each balance against the highest so far and reports the deepest fall', () => {
+    const r = maxDrawdown([10000, 12000, 9000, 11000, 13000, 10400, 12500]);
+    expect(r.max).toBeCloseTo(0.25, 12); // 12,000 down to 9,000
+    expect(r.at).toBe(2);
+    expect(r.points[2]).toEqual({ balance: 9000, peak: 12000, drawdown: 0.25 });
+    expect(r.points[5].drawdown).toBeCloseTo(0.2, 12); // 13,000 down to 10,400
+    expect(r.points[4].drawdown).toBe(0); // a new high
+    expect(maxDrawdown([])).toEqual({ points: [], max: 0, at: -1 });
   });
 });

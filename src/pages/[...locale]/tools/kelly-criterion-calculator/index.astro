@@ -29,6 +29,8 @@ import { MAX_PAYOFF, growthAt, kelly } from '../../../../lib/calc/kelly';
 import { ruinWithin } from '../../../../lib/calc/risk-of-ruin';
 import { fmt, formatNumber } from '../../../../lib/fmt';
 import { breadcrumbLd, softwareApplicationLd } from '../../../../lib/seo';
+import { getTool } from '../../../../lib/tools';
+import type { ToolSlug } from '../../../../i18n/tool-index';
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -130,6 +132,20 @@ const mistakeVars = {
   ddProbHalf: ddAt(start.half),
 };
 
+// Where b comes from: the starting example as average win and loss and as betting odds, and one minus price.
+const AVG_LOSS = 100;
+const MINUS_PRICE = 200;
+const oddsVars = {
+  payoff: first.vars.payoff,
+  avgWin: formatNumber(first.payoff * AVG_LOSS),
+  avgLoss: formatNumber(AVG_LOSS),
+  decimal: typedNumber(first.payoff + 1),
+  american: formatNumber(first.payoff * 100),
+  minus: formatNumber(MINUS_PRICE),
+  bMinus: typedNumber(100 / MINUS_PRICE),
+};
+const nextTools = t.next.items.map((item) => ({ ...getTool(locale, item.slug as ToolSlug), text: item.text }));
+
 const startFigure = splitFigure(first.vars.full);
 
 // Plain data for the browser script.
@@ -147,7 +163,7 @@ const trail = [
 const jsonLd = [softwareApplicationLd(locale, { path: PATH, name: t.title, description: t.description }), breadcrumbLd(locale, trail)];
 ---
 
-<Base locale={locale} path={PATH} title={t.title} description={t.description} jsonLd={jsonLd}>
+<Base locale={locale} path={PATH} title={t.metaTitle} description={t.description} jsonLd={jsonLd}>
   <PageContainer lead>
     <PageHeader locale={locale} title={t.title} lede={t.lede} breadcrumb={trail}>
       <nav class="calc-jump" aria-label={ui.onThisPage}>
@@ -291,6 +307,16 @@ const jsonLd = [softwareApplicationLd(locale, { path: PATH, name: t.title, descr
 
     <h3>{t.formula.estimateHead}</h3>
     <p>{fmt(t.formula.estimate, estimateVars)}</p>
+
+    <h3>{t.odds.head}</h3>
+    <p>{t.odds.text}</p>
+    <FormulaBlock formula={t.odds.formula} />
+    <p>{fmt(t.odds.example, oddsVars)}</p>
+    <p>{t.odds.implied}</p>
+
+    <h3>{t.next.head}</h3>
+    {/* prettier-ignore */}
+    {nextTools.map((tool) => <p><a class="lnk" href={tool.href}>{tool.name}</a>{tool.text}</p>)}
 
     <p class="fine calc-sources">{t.formula.sources}</p>
     <Disclaimer locale={locale} kind="info" title={ui.leftOut}>

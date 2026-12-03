@@ -31,6 +31,9 @@ import type { Side } from '../../../../lib/calc/liquidation';
 import { fmt, formatNumber, formatPercent, tickDecimals } from '../../../../lib/fmt';
 import { BTCUSDT, snapshotDate, tierOne } from '../../../../lib/risk-limit';
 import { breadcrumbLd, softwareApplicationLd } from '../../../../lib/seo';
+import { getTool } from '../../../../lib/tools';
+import type { ToolSlug } from '../../../../i18n/tool-index';
+import DataTable from '../../../../components/ui/DataTable.astro';
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -109,6 +112,25 @@ const mistakeVars = {
   limit: start.limit.toFixed(2),
 };
 
+// The table of leverage levels: a long from the starting entry price, at the tier 1 rate.
+const LEVELS = [2, 3, 5, 10, 20, 25, 50, 100].filter((lev) => lev <= cap);
+const levels = LEVELS.map((lev) => {
+  const r = liquidationPrice({ side: 'long', entryPrice: first.entry, leverage: lev, mmr, maxLeverage: cap });
+  if (!r.ok) throw new Error('Leverage table row is invalid');
+  return { lev, margin: formatPercent(1 / lev), distance: formatPercent(r.distance), liq: price(r.liquidationPrice) };
+});
+const LEVEL_EXAMPLE = { margin: 1000, lev: 10 };
+const levelVars = {
+  margin: formatNumber(LEVEL_EXAMPLE.margin),
+  lev: LEVEL_EXAMPLE.lev,
+  position: formatNumber(LEVEL_EXAMPLE.margin * LEVEL_EXAMPLE.lev),
+  mmr: mmrPct,
+  distance: (levels.find((row) => row.lev === LEVEL_EXAMPLE.lev) as (typeof levels)[number]).distance,
+  date,
+  entry: formatNumber(first.entry),
+};
+const nextTools = t.levels.items.map((item) => ({ ...getTool(locale, item.slug as ToolSlug), text: item.text }));
+
 // Plain data for the browser script.
 const calcData = JSON.stringify({ tick, maxLeverage: cap, strings: t.ui });
 
@@ -121,11 +143,12 @@ const trail = [
 const jsonLd = [softwareApplicationLd(locale, { path: PATH, name: t.title, description: t.description }), breadcrumbLd(locale, trail)];
 ---
 
-<Base locale={locale} path={PATH} title={t.title} description={t.description} jsonLd={jsonLd}>
+<Base locale={locale} path={PATH} title={t.metaTitle} description={t.description} jsonLd={jsonLd}>
   <PageContainer lead>
     <PageHeader locale={locale} title={t.title} lede={t.lede} breadcrumb={trail}>
       <nav class="calc-jump" aria-label={ui.onThisPage}>
         <a class="lnk" href="#how-it-is-calculated">{t.toc.formula}</a>
+        <a class="lnk" href="#leverage-table">{t.levels.title}</a>
         <a class="lnk" href="#worked-examples">{t.toc.examples}</a>
         <a class="lnk" href="#common-mistakes">{t.toc.mistakes}</a>
       </nav>
@@ -237,6 +260,36 @@ const jsonLd = [softwareApplicationLd(locale, { path: PATH, name: t.title, descr
     <Disclaimer locale={locale} kind="info" title={ui.leftOut}>
       <p>{t.formula.leftOut}</p>
     </Disclaimer>
+  </DocSection>
+
+  <DocSection id="leverage-table" title={t.levels.title}>
+    <p>{t.levels.intro}</p>
+    <FormulaBlock formula={t.levels.formula} />
+    <p>{fmt(t.levels.example, levelVars)}</p>
+    <DataTable locale={locale} label={t.levels.label} caption={fmt(t.levels.caption, levelVars)}>
+      <thead>
+        <tr>
+          <th scope="col">{t.levels.colLeverage}</th>
+          <th scope="col">{t.levels.colMargin}</th>
+          <th scope="col">{t.levels.colDistance}</th>
+          <th scope="col">{t.levels.colLiq}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          levels.map((row) => (
+            <tr>
+              <th scope="row">{fmt(t.levels.row, { lev: row.lev })}</th>
+              <td class="num">{row.margin}</td>
+              <td class="num">{row.distance}</td>
+              <td class="num">{row.liq}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </DataTable>
+    {/* prettier-ignore */}
+    {nextTools.map((tool) => <p><a class="lnk" href={tool.href}>{tool.name}</a>{tool.text}</p>)}
   </DocSection>
 
   <DocSection id="worked-examples" title={t.toc.examples}>

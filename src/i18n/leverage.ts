@@ -8,8 +8,10 @@ import { defineStrings } from './strings';
 export const leverage = defineStrings({
   en: {
     title: 'Leverage calculator',
+    // The <title>. The heading on the page stays `title`.
+    metaTitle: 'Crypto leverage calculator: max leverage before liquidation',
     description:
-      'Find the highest leverage that keeps your stop ahead of liquidation on a BTCUSDT perpetual. Enter side, entry price and stop price; both distances are drawn to scale.',
+      'Find the highest leverage that keeps your stop ahead of liquidation on a BTCUSDT perpetual. A table gives the margin and the distance to liquidation from 2x to 100x.',
     lede: 'The highest leverage at which your stop is hit before liquidation, for a BTCUSDT perpetual on Bybit, isolated margin.',
     noscript:
       'The calculator needs JavaScript. What you see is the worked example for a long with a stop {pct} below entry; the formula and examples below can be done on paper.',
@@ -113,12 +115,36 @@ export const leverage = defineStrings({
         text: 'Leverage sets where the liquidation price sits and how much margin is locked. What you lose at the stop is set by the position size, not by the leverage.',
       },
     ],
+    // Its own section. Every figure comes from the calc library and the risk-limit snapshot.
+    levels: {
+      title: 'Margin and liquidation at each leverage',
+      intro:
+        'Leverage is the position value divided by the margin put up for it. On isolated margin that margin is what the position loses if it is liquidated, and the higher the leverage, the smaller the price move that takes it:',
+      formula:
+        'position value = margin × leverage\nmargin = position value ÷ leverage\ndistance to liquidation = 1 ÷ leverage − maintenance margin rate',
+      example:
+        '{margin} USDT of margin at {lev}x is a position worth {position} USDT. At a maintenance margin rate of {mmr} it is liquidated when price moves {distance} against it.',
+      label: 'Margin and distance to liquidation by leverage',
+      caption:
+        'Isolated margin on the Bybit BTCUSDT perpetual, at the risk tier 1 maintenance margin rate of {mmr} (Bybit public API, {date}). Simplified formula, no fees or funding. Margin is a share of the position value; the move and the price are for a long opened at {entry} USDT.',
+      colLeverage: 'Leverage',
+      colMargin: 'Margin',
+      colDistance: 'To liquidation',
+      colLiq: 'Liquidation price',
+      row: '{lev}x',
+      items: [
+        { slug: 'liquidation-price-calculator', text: ': the liquidation price for your own entry price and leverage.' },
+        { slug: 'crypto-profit-calculator', text: ': profit and loss at a leverage, after fees and funding.' },
+        { slug: 'position-size-calculator', text: ': the position size that fits the share of the account you accept losing at the stop.' },
+      ],
+    },
     allTools: 'All calculators',
   },
   'zh-hant': {
     title: '槓桿計算機',
+    metaTitle: '槓桿計算機：停損先於爆倉的最高槓桿倍數',
     description:
-      '算出停損會比爆倉先觸發的最高槓桿。輸入 BTCUSDT 永續合約的方向、進場價和停損價，停損距離和爆倉距離會畫在同一條橫條上，照真實比例呈現。',
+      '算出停損會比爆倉先觸發的最高槓桿。輸入 BTCUSDT 永續合約的方向、進場價和停損價；另有一張表列出 2 到 100 倍各要放多少保證金、離爆倉多遠。',
     lede: '算出停損會比爆倉先觸發的最高槓桿，適用 Bybit 的 BTCUSDT 永續合約、逐倉模式。',
     noscript:
       '這個計算機需要 JavaScript。現在看到的是多單、停損設在進場價下方 {pct} 的例題；下方的公式和例題可以自己用紙筆算。',
@@ -215,6 +241,25 @@ export const leverage = defineStrings({
         text: '槓桿決定的是爆倉價的位置，以及要鎖住多少保證金。停損觸發時賠多少，是由倉位大小決定的，不是槓桿。',
       },
     ],
+    levels: {
+      title: '各槓桿倍數的保證金與爆倉距離',
+      intro: '槓桿是倉位價值除以你放進去的保證金。逐倉模式下，倉位被強制平倉時賠掉的就是這筆保證金；槓桿開得越高，把它賠光所需要的價格波動越小：',
+      formula: '倉位價值 = 保證金 × 槓桿\n保證金 = 倉位價值 ÷ 槓桿\n爆倉距離 = 1 ÷ 槓桿 − 維持保證金率',
+      example: '{margin} USDT 的保證金開 {lev} 倍，倉位價值是 {position} USDT。維持保證金率 {mmr} 的情況下，價格逆向走 {distance} 就會被強制平倉。',
+      label: '各槓桿倍數的保證金與爆倉距離',
+      caption:
+        'Bybit BTCUSDT 永續合約、逐倉模式，用風險級距第 1 級的維持保證金率 {mmr}（Bybit 公開 API，{date}）計算。簡化公式，不含手續費與資金費。保證金以倉位價值的比例表示；爆倉距離和爆倉價是在 {entry} USDT 做多的情況。',
+      colLeverage: '槓桿',
+      colMargin: '保證金',
+      colDistance: '爆倉距離',
+      colLiq: '爆倉價',
+      row: '{lev} 倍',
+      items: [
+        { slug: 'liquidation-price-calculator', text: '：用你自己的進場價和槓桿算爆倉價。' },
+        { slug: 'crypto-profit-calculator', text: '：算出某個槓桿下的損益，手續費和資金費都扣掉。' },
+        { slug: 'position-size-calculator', text: '：從你願意在停損賠掉的帳戶比例，算出倉位該開多大。' },
+      ],
+    },
     allTools: '所有計算機',
   },
 });

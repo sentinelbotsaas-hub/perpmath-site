@@ -128,3 +128,31 @@ export function drawdown(input: DrawdownInput): DrawdownResult {
     neededShare: gain / scaleMax,
   };
 }
+
+/** One balance of a record, measured against the highest balance up to it. */
+export interface DrawdownPoint {
+  balance: number;
+  /** Highest balance up to and including this one. */
+  peak: number;
+  /** (peak - balance) / peak. 0 at a new high. */
+  drawdown: number;
+}
+
+/**
+ * Drawdown at every balance of a record, and the deepest one.
+ *   maxDrawdown([100, 120, 90, 130]).max -> 0.25  (120 down to 90)
+ * `at` is the index of the lowest point of the deepest drawdown.
+ * Balances must be positive; an empty record has no drawdown (max 0, at -1).
+ */
+export function maxDrawdown(balances: number[]): { points: DrawdownPoint[]; max: number; at: number } {
+  let peak = 0;
+  let max = 0;
+  let at = -1;
+  const points = balances.map((balance, i) => {
+    peak = Math.max(peak, balance);
+    const dd = (peak - balance) / peak;
+    if (dd > max) [max, at] = [dd, i];
+    return { balance, peak, drawdown: dd };
+  });
+  return { points, max, at };
+}

@@ -7,8 +7,10 @@ import { defineStrings } from './strings';
 export const kelly = defineStrings({
   en: {
     title: 'Kelly criterion calculator',
+    // The <title>. The heading on the page stays `title`.
+    metaTitle: 'Kelly criterion calculator for trading: full and half Kelly',
     description:
-      'Kelly criterion calculator: the share of the account the Kelly formula puts at risk per trade, from win rate and payoff ratio, with half and quarter Kelly.',
+      'Enter a win rate and a payoff ratio, or decimal odds minus 1, and get the full, half and quarter Kelly share to risk per trade, with the expected growth of each.',
     lede: 'What the Kelly formula says to risk per trade for your win rate and payoff ratio, with half and quarter Kelly beside it.',
     noscript:
       'The calculator needs JavaScript. What you see is the starting example: a {win} win rate and a payoff ratio of {payoff}. The formula and the examples below can be worked on paper.',
@@ -128,12 +130,33 @@ export const kelly = defineStrings({
         text: 'Kelly maximises growth and nothing else. Under the same assumptions, risking {full} per trade reaches a {dd} drawdown from the starting balance within {n} trades with a probability of {ddProb}. At half Kelly it is {ddProbHalf}.',
       },
     ],
+    // Under the formula: where b comes from. Every figure is computed on the page.
+    odds: {
+      head: 'From your trades, or from betting odds, to the payoff ratio',
+      text: 'The payoff ratio is what a win makes for every 1 put at risk, not counting the stake. A record of trades gives it as the average win divided by the average loss. Betting odds give it directly:',
+      formula:
+        'b = average win ÷ average loss\nb = decimal odds − 1\nb = American odds ÷ 100, for a plus price\nb = 100 ÷ American odds, for a minus price',
+      example:
+        'The starting example has b = {payoff}. That is an average win of {avgWin} USDT against an average loss of {avgLoss} USDT, decimal odds of {decimal}, or American odds of +{american}. A price of −{minus} is b = 100 ÷ {minus} = {bMinus}.',
+      implied:
+        'The win rate has to be your own estimate. The probability the odds themselves imply, 1 ÷ decimal odds, always gives an expected result of exactly zero, so with that number the formula says not to bet. It sizes a bet only when your estimate is higher than that.',
+    },
+    // Links to other calculators. Each line is the calculator's name, as a link, followed by `text`.
+    next: {
+      head: 'From the Kelly share to a trade',
+      items: [
+        { slug: 'position-size-calculator', text: ': turns a share at risk into a position size for your entry and stop, fees included.' },
+        { slug: 'risk-of-ruin-calculator', text: ': the probability of falling to a drawdown you choose when you risk that share.' },
+        { slug: 'drawdown-calculator', text: ': what a losing streak at that share leaves, and the gain it takes to recover.' },
+      ],
+    },
     allTools: 'All calculators',
   },
   'zh-hant': {
     title: '凱利公式計算機',
+    metaTitle: '凱利公式計算機：全凱利、半凱利每筆該押多少',
     description:
-      '輸入勝率和賺賠比，算出凱利公式建議每筆交易拿帳戶的多少比例去冒險，同時列出半凱利和四分之一凱利。公式的假設和高估勝率的後果都寫在頁面上。',
+      '輸入勝率和賺賠比（賠率也能換算），算出全凱利、半凱利、四分之一凱利每筆該拿帳戶的多少比例去冒險，以及各自的期望成長率。公式的假設和高估勝率的後果都寫在頁面上。',
     lede: '照你的勝率和賺賠比，算出凱利公式建議每筆押多少，旁邊列出半凱利和四分之一凱利。',
     noscript:
       '這個計算機需要 JavaScript。現在看到的是一開始的例題：勝率 {win}、賺賠比 {payoff}。下方的公式和例題可以自己用紙筆算。',
@@ -245,6 +268,23 @@ export const kelly = defineStrings({
         text: '凱利公式只追求成長最快。在同樣的假設下，每筆押 {full}，{n} 筆之內從起始資金回撤 {dd} 的機率是 {ddProb}；押半凱利則是 {ddProbHalf}。',
       },
     ],
+    odds: {
+      head: '從交易紀錄或賠率換算賺賠比',
+      text: '賺賠比是每冒 1 塊錢的風險，贏的時候淨賺多少，本金不算在內。有交易紀錄的話，就是平均獲利除以平均虧損。賠率可以直接換算：',
+      formula: 'b = 平均獲利 ÷ 平均虧損\nb = 小數賠率 − 1\nb = 美式賠率 ÷ 100（正數盤）\nb = 100 ÷ 美式賠率（負數盤）',
+      example:
+        '一開始的例題 b = {payoff}，等於平均獲利 {avgWin} USDT、平均虧損 {avgLoss} USDT，也等於小數賠率 {decimal} 或美式賠率 +{american}。美式賠率 −{minus} 則是 b = 100 ÷ {minus} = {bMinus}。',
+      implied:
+        '勝率要填你自己的估計。直接填賠率隱含的機率（1 ÷ 小數賠率），期望值一定剛好是 0，公式的答案就是不該下注。你估的勝率比它高，公式才會算出要押多少。',
+    },
+    next: {
+      head: '算出凱利比例之後',
+      items: [
+        { slug: 'position-size-calculator', text: '：把每筆要冒的風險，換算成進場價和停損對應的倉位大小，手續費算在內。' },
+        { slug: 'risk-of-ruin-calculator', text: '：照這個比例去押，帳戶跌到你指定的回撤深度的機率。' },
+        { slug: 'drawdown-calculator', text: '：照這個比例連續虧損之後還剩多少，回本要賺多少。' },
+      ],
+    },
     allTools: '所有計算機',
   },
 });
