@@ -25,7 +25,7 @@ export const AFFILIATE_ACTIVE = true;
 //         /disclosure/ says so. Turn it on only after Web Analytics has been
 //         enabled for the project in the Vercel dashboard: until then
 //         /_vercel/insights/script.js answers 404 on every page.
-export const ANALYTICS_ACTIVE = false;
+export const ANALYTICS_ACTIVE = true;
 // =========================================================================
 
 // Bybit's testnet. Not an affiliate link; gated the same way as the live exit.
