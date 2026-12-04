@@ -4,7 +4,7 @@
   "baseCoin": "ETH",
   "category": "linear",
   "reportDate": "2026-12-03",
-  "fetchedAt": "2026-12-04T00:20:08.531Z",
+  "fetchedAt": "2026-12-04T06:37:38.463Z",
   "source": "Bybit public API v5 (no API key)",
   "endpoints": {
     "dailyKlines": "https://api.bybit.com/v5/market/kline?category=linear&symbol=ETHUSDT&interval=D&limit=130",
@@ -398,13 +398,13 @@
     "longShortChange7d": 0.28459844298089143
   },
   "atFetch": {
-    "time": "2026-12-04T00:20:07.331Z",
-    "lastPrice": 1614.15,
-    "markPrice": 1614.17,
-    "fundingRate": 0.0001,
+    "time": "2026-12-04T06:37:37.533Z",
+    "lastPrice": 1569.93,
+    "markPrice": 1570.03,
+    "fundingRate": 0.00006268,
     "nextFundingTime": "2026-12-04T08:00:00.000Z",
-    "openInterest": 736699.7,
-    "openInterestValue": 1189158554.75
+    "openInterest": 745740.23,
+    "openInterestValue": 1170834533.31
   },
   "history": {
     "daily": [
