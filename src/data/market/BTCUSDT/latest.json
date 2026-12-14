@@ -3,16 +3,16 @@
   "symbol": "BTCUSDT",
   "baseCoin": "BTC",
   "category": "linear",
-  "reportDate": "2026-12-12",
-  "fetchedAt": "2026-12-13T00:20:06.049Z",
+  "reportDate": "2026-12-13",
+  "fetchedAt": "2026-12-14T00:20:05.822Z",
   "source": "Bybit public API v5 (no API key)",
   "endpoints": {
     "dailyKlines": "https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=D&limit=130",
-    "hourlyKlines": "https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=60&start=1797033600000&end=1797119999999&limit=24",
+    "hourlyKlines": "https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=60&start=1797120000000&end=1797206399999&limit=24",
     "tickers": "https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT",
-    "fundingHistory": "https://api.bybit.com/v5/market/funding/history?category=linear&symbol=BTCUSDT&endTime=1797119999999&limit=200",
-    "openInterest": "https://api.bybit.com/v5/market/open-interest?category=linear&symbol=BTCUSDT&intervalTime=1d&endTime=1797120000000&limit=40",
-    "accountRatio": "https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=BTCUSDT&period=1d&endTime=1797120000000&limit=40",
+    "fundingHistory": "https://api.bybit.com/v5/market/funding/history?category=linear&symbol=BTCUSDT&endTime=1797206399999&limit=200",
+    "openInterest": "https://api.bybit.com/v5/market/open-interest?category=linear&symbol=BTCUSDT&intervalTime=1d&endTime=1797206400000&limit=40",
+    "accountRatio": "https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=BTCUSDT&period=1d&endTime=1797206400000&limit=40",
     "riskLimit": "https://api.bybit.com/v5/market/risk-limit?category=linear&symbol=BTCUSDT",
     "instrumentsInfo": "https://api.bybit.com/v5/market/instruments-info?category=linear&symbol=BTCUSDT"
   },
@@ -26,182 +26,182 @@
     }
   },
   "day": {
-    "date": "2026-12-12",
-    "open": 46943.2,
-    "high": 48292,
-    "low": 46914.9,
-    "close": 47600.9,
-    "adverseLong": 0.0006028562177268622,
-    "adverseShort": 0.028732595988343424
+    "date": "2026-12-13",
+    "open": 47600.9,
+    "high": 48739,
+    "low": 47409.9,
+    "close": 47573.2,
+    "adverseLong": 0.004012529174868542,
+    "adverseShort": 0.023909211800617183
   },
   "hourly": [
     {
       "hour": 0,
-      "open": 46943.2,
-      "high": 47340,
-      "low": 46914.9,
-      "close": 47161.4
+      "open": 47600.9,
+      "high": 47829.3,
+      "low": 47576,
+      "close": 47713.1
     },
     {
       "hour": 1,
-      "open": 47161.4,
-      "high": 47662.4,
-      "low": 47119.2,
-      "close": 47459
+      "open": 47713.1,
+      "high": 47929.7,
+      "low": 47674.1,
+      "close": 47861.6
     },
     {
       "hour": 2,
-      "open": 47459,
-      "high": 47597.4,
-      "low": 47330.4,
-      "close": 47389.4
+      "open": 47861.6,
+      "high": 47947.5,
+      "low": 47811,
+      "close": 47929.3
     },
     {
       "hour": 3,
-      "open": 47389.4,
-      "high": 47549.5,
-      "low": 47368.5,
-      "close": 47453
+      "open": 47929.3,
+      "high": 48131,
+      "low": 47920.9,
+      "close": 47946.7
     },
     {
       "hour": 4,
-      "open": 47453,
-      "high": 47748.6,
-      "low": 47431.1,
-      "close": 47558.4
+      "open": 47946.7,
+      "high": 48120,
+      "low": 47885.4,
+      "close": 48079.5
     },
     {
       "hour": 5,
-      "open": 47558.4,
-      "high": 47658.4,
-      "low": 47425.3,
-      "close": 47456.5
+      "open": 48079.5,
+      "high": 48739,
+      "low": 48079.3,
+      "close": 48415
     },
     {
       "hour": 6,
-      "open": 47456.5,
-      "high": 47615.9,
-      "low": 47423.6,
-      "close": 47560.6
+      "open": 48415,
+      "high": 48660.7,
+      "low": 48322.2,
+      "close": 48342.3
     },
     {
       "hour": 7,
-      "open": 47560.6,
-      "high": 47795.6,
-      "low": 47444.5,
-      "close": 47469.5
+      "open": 48342.3,
+      "high": 48684.9,
+      "low": 48238.4,
+      "close": 48628.3
     },
     {
       "hour": 8,
-      "open": 47469.5,
-      "high": 47555.8,
-      "low": 47356.8,
-      "close": 47545.2
+      "open": 48628.3,
+      "high": 48629.3,
+      "low": 48135,
+      "close": 48226.6
     },
     {
       "hour": 9,
-      "open": 47545.2,
-      "high": 47837.3,
-      "low": 47520,
-      "close": 47624.2
+      "open": 48226.6,
+      "high": 48307.7,
+      "low": 48115,
+      "close": 48195.2
     },
     {
       "hour": 10,
-      "open": 47624.2,
-      "high": 47736.1,
-      "low": 47583,
-      "close": 47694.6
+      "open": 48195.2,
+      "high": 48195.2,
+      "low": 47575.1,
+      "close": 47667
     },
     {
       "hour": 11,
-      "open": 47694.6,
-      "high": 47776.3,
-      "low": 47626.8,
-      "close": 47646.7
+      "open": 47667,
+      "high": 47878,
+      "low": 47536.6,
+      "close": 47660.6
     },
     {
       "hour": 12,
-      "open": 47646.7,
-      "high": 47795.5,
-      "low": 47530.2,
-      "close": 47732.9
+      "open": 47660.6,
+      "high": 47768.1,
+      "low": 47500,
+      "close": 47742.3
     },
     {
       "hour": 13,
-      "open": 47732.9,
-      "high": 47983,
-      "low": 47677.2,
-      "close": 47828.4
+      "open": 47742.3,
+      "high": 48079.9,
+      "low": 47677,
+      "close": 47860.5
     },
     {
       "hour": 14,
-      "open": 47828.4,
-      "high": 48200,
-      "low": 47828.4,
-      "close": 48003.6
+      "open": 47860.5,
+      "high": 48007.2,
+      "low": 47742.1,
+      "close": 47945.6
     },
     {
       "hour": 15,
-      "open": 48003.6,
-      "high": 48292,
-      "low": 47957,
-      "close": 48084.4
+      "open": 47945.6,
+      "high": 48040.8,
+      "low": 47680.5,
+      "close": 47835.5
     },
     {
       "hour": 16,
-      "open": 48084.4,
-      "high": 48244.1,
-      "low": 47907,
-      "close": 47971.8
+      "open": 47835.5,
+      "high": 47891.7,
+      "low": 47409.9,
+      "close": 47643.8
     },
     {
       "hour": 17,
-      "open": 47971.8,
-      "high": 47971.8,
-      "low": 47762,
-      "close": 47875.7
+      "open": 47643.8,
+      "high": 47985,
+      "low": 47539.1,
+      "close": 47981.3
     },
     {
       "hour": 18,
-      "open": 47875.7,
-      "high": 47912.4,
-      "low": 47619.6,
-      "close": 47652.1
+      "open": 47981.3,
+      "high": 48142.3,
+      "low": 47837.2,
+      "close": 47967.4
     },
     {
       "hour": 19,
-      "open": 47652.1,
-      "high": 47818.8,
-      "low": 47635.3,
-      "close": 47761.4
+      "open": 47967.4,
+      "high": 47997.2,
+      "low": 47877.3,
+      "close": 47950.5
     },
     {
       "hour": 20,
-      "open": 47761.4,
-      "high": 47847.5,
-      "low": 47691.8,
-      "close": 47795
+      "open": 47950.5,
+      "high": 48034.8,
+      "low": 47856.4,
+      "close": 47930
     },
     {
       "hour": 21,
-      "open": 47795,
-      "high": 48079.7,
-      "low": 47794.6,
-      "close": 47983.9
+      "open": 47930,
+      "high": 47997.4,
+      "low": 47745.4,
+      "close": 47876.2
     },
     {
       "hour": 22,
-      "open": 47983.9,
-      "high": 48168.3,
-      "low": 47944.8,
-      "close": 48017.7
+      "open": 47876.2,
+      "high": 47950.4,
+      "low": 47577.2,
+      "close": 47815.7
     },
     {
       "hour": 23,
-      "open": 48017.7,
-      "high": 48026.8,
-      "low": 47366.3,
-      "close": 47600.9
+      "open": 47815.7,
+      "high": 48017.4,
+      "low": 47558.4,
+      "close": 47573.2
     }
   ],
   "survival": [
@@ -262,7 +262,7 @@
       },
       "short": {
         "liquidated": true,
-        "hourUtc": 4
+        "hourUtc": 5
       }
     },
     {
@@ -274,14 +274,14 @@
       },
       "short": {
         "liquidated": true,
-        "hourUtc": 0
+        "hourUtc": 1
       }
     }
   ],
   "survival90": {
     "days": 90,
-    "from": "2026-09-14",
-    "to": "2026-12-12",
+    "from": "2026-09-15",
+    "to": "2026-12-13",
     "rows": [
       {
         "leverage": 2,
@@ -359,62 +359,55 @@
   },
   "funding": {
     "latest": {
-      "time": "2026-12-12T16:00:00.000Z",
-      "rate": 0.00005847
+      "time": "2026-12-13T16:00:00.000Z",
+      "rate": 0.00001504
     },
     "settlements7d": 21,
-    "sum7d": -0.00006601999999999991,
-    "average7d": -0.0000031438095238095198,
+    "sum7d": 0.00012758,
+    "average7d": 0.000006075238095238095,
     "notional": 1000,
-    "costPerDay": -0.00943142857142856,
-    "costPer30Days": -0.2829428571428568
+    "costPerDay": 0.018225714285714286,
+    "costPer30Days": 0.5467714285714286
   },
   "openInterest": {
     "unit": "BTC",
     "latest": {
-      "time": "2026-12-13T00:00:00.000Z",
-      "value": 73223.02499999
+      "time": "2026-12-14T00:00:00.000Z",
+      "value": 73565.788
     },
     "weekAgo": {
-      "time": "2026-12-06T00:00:00.000Z",
-      "value": 69475.763
+      "time": "2026-12-07T00:00:00.000Z",
+      "value": 69496.962
     },
-    "change7d": 0.05393624824228257
+    "change7d": 0.058546818204801544
   },
   "ratio": {
     "latest": {
-      "time": "2026-12-13T00:00:00.000Z",
-      "buyRatio": 0.6739,
-      "sellRatio": 0.3261,
-      "longShort": 2.0665440049064707
+      "time": "2026-12-14T00:00:00.000Z",
+      "buyRatio": 0.6714,
+      "sellRatio": 0.3286,
+      "longShort": 2.0432136335970785
     },
     "weekAgo": {
-      "time": "2026-12-06T00:00:00.000Z",
-      "buyRatio": 0.736,
-      "sellRatio": 0.264,
-      "longShort": 2.7878787878787876
+      "time": "2026-12-07T00:00:00.000Z",
+      "buyRatio": 0.7247,
+      "sellRatio": 0.2753,
+      "longShort": 2.632401017072285
     },
-    "longShareChange7d": -0.06209999999999993,
-    "longShortChange7d": -0.7213347829723169
+    "longShareChange7d": -0.053300000000000014,
+    "longShortChange7d": -0.5891873834752066
   },
   "atFetch": {
-    "time": "2026-12-13T00:20:03.779Z",
-    "lastPrice": 47770,
-    "markPrice": 47767.37,
-    "fundingRate": 0.00004135,
-    "nextFundingTime": "2026-12-13T08:00:00.000Z",
-    "openInterest": 73234.348,
-    "openInterestValue": 3498212197.62
+    "time": "2026-12-14T00:20:03.555Z",
+    "lastPrice": 47902.7,
+    "markPrice": 47904.02,
+    "fundingRate": -0.00003596,
+    "nextFundingTime": "2026-12-14T08:00:00.000Z",
+    "openInterest": 73413.426,
+    "openInterestValue": 3516798227.37
   },
   "history": {
     "daily": [
-      {
-        "date": "2026-09-14",
-        "open": 76789,
-        "high": 79577.3,
-        "low": 76305.4,
-        "close": 78158.1
-      },
       {
         "date": "2026-09-15",
         "open": 78158.1,
@@ -1037,14 +1030,16 @@
         "high": 48292,
         "low": 46914.9,
         "close": 47600.9
+      },
+      {
+        "date": "2026-12-13",
+        "open": 47600.9,
+        "high": 48739,
+        "low": 47409.9,
+        "close": 47573.2
       }
     ],
     "funding": [
-      {
-        "date": "2026-11-13",
-        "settlements": 3,
-        "sum": 0.00011338
-      },
       {
         "date": "2026-11-14",
         "settlements": 3,
@@ -1189,13 +1184,14 @@
         "date": "2026-12-12",
         "settlements": 3,
         "sum": 0.0001178
+      },
+      {
+        "date": "2026-12-13",
+        "settlements": 3,
+        "sum": 0.00007348
       }
     ],
     "openInterest": [
-      {
-        "time": "2026-11-14T00:00:00.000Z",
-        "value": 68970.842
-      },
       {
         "time": "2026-11-15T00:00:00.000Z",
         "value": 72365.08
@@ -1311,14 +1307,13 @@
       {
         "time": "2026-12-13T00:00:00.000Z",
         "value": 73223.02499999
+      },
+      {
+        "time": "2026-12-14T00:00:00.000Z",
+        "value": 73565.788
       }
     ],
     "ratio": [
-      {
-        "time": "2026-11-14T00:00:00.000Z",
-        "buyRatio": 0.7275,
-        "sellRatio": 0.2725
-      },
       {
         "time": "2026-11-15T00:00:00.000Z",
         "buyRatio": 0.7217,
@@ -1463,6 +1458,11 @@
         "time": "2026-12-13T00:00:00.000Z",
         "buyRatio": 0.6739,
         "sellRatio": 0.3261
+      },
+      {
+        "time": "2026-12-14T00:00:00.000Z",
+        "buyRatio": 0.6714,
+        "sellRatio": 0.3286
       }
     ]
   }
