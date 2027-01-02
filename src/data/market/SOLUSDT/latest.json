@@ -3,16 +3,16 @@
   "symbol": "SOLUSDT",
   "baseCoin": "SOL",
   "category": "linear",
-  "reportDate": "2026-12-31",
-  "fetchedAt": "2027-01-01T00:20:10.033Z",
+  "reportDate": "2027-01-01",
+  "fetchedAt": "2027-01-02T00:20:10.950Z",
   "source": "Bybit public API v5 (no API key)",
   "endpoints": {
     "dailyKlines": "https://api.bybit.com/v5/market/kline?category=linear&symbol=SOLUSDT&interval=D&limit=130",
-    "hourlyKlines": "https://api.bybit.com/v5/market/kline?category=linear&symbol=SOLUSDT&interval=60&start=1798675200000&end=1798761599999&limit=24",
+    "hourlyKlines": "https://api.bybit.com/v5/market/kline?category=linear&symbol=SOLUSDT&interval=60&start=1798761600000&end=1798847999999&limit=24",
     "tickers": "https://api.bybit.com/v5/market/tickers?category=linear&symbol=SOLUSDT",
-    "fundingHistory": "https://api.bybit.com/v5/market/funding/history?category=linear&symbol=SOLUSDT&endTime=1798761599999&limit=200",
-    "openInterest": "https://api.bybit.com/v5/market/open-interest?category=linear&symbol=SOLUSDT&intervalTime=1d&endTime=1798761600000&limit=40",
-    "accountRatio": "https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=SOLUSDT&period=1d&endTime=1798761600000&limit=40",
+    "fundingHistory": "https://api.bybit.com/v5/market/funding/history?category=linear&symbol=SOLUSDT&endTime=1798847999999&limit=200",
+    "openInterest": "https://api.bybit.com/v5/market/open-interest?category=linear&symbol=SOLUSDT&intervalTime=1d&endTime=1798848000000&limit=40",
+    "accountRatio": "https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=SOLUSDT&period=1d&endTime=1798848000000&limit=40",
     "riskLimit": "https://api.bybit.com/v5/market/risk-limit?category=linear&symbol=SOLUSDT",
     "instrumentsInfo": "https://api.bybit.com/v5/market/instruments-info?category=linear&symbol=SOLUSDT"
   },
@@ -26,182 +26,182 @@
     }
   },
   "day": {
-    "date": "2026-12-31",
-    "open": 60.38,
-    "high": 63.07,
-    "low": 59,
-    "close": 59.77,
-    "adverseLong": 0.02285525008280892,
-    "adverseShort": 0.04455117588605494
+    "date": "2027-01-01",
+    "open": 59.77,
+    "high": 61.29,
+    "low": 58.3,
+    "close": 58.58,
+    "adverseLong": 0.024594278065919455,
+    "adverseShort": 0.025430818136188655
   },
   "hourly": [
     {
       "hour": 0,
-      "open": 60.38,
-      "high": 61.57,
-      "low": 60.28,
-      "close": 61.49
+      "open": 59.77,
+      "high": 60.05,
+      "low": 59.73,
+      "close": 59.87
     },
     {
       "hour": 1,
-      "open": 61.49,
-      "high": 62.12,
-      "low": 60.89,
-      "close": 61
+      "open": 59.87,
+      "high": 59.94,
+      "low": 59.42,
+      "close": 59.54
     },
     {
       "hour": 2,
-      "open": 61,
-      "high": 61.58,
-      "low": 60.78,
-      "close": 61.45
+      "open": 59.54,
+      "high": 60.15,
+      "low": 59.48,
+      "close": 60.14
     },
     {
       "hour": 3,
-      "open": 61.45,
-      "high": 61.5,
-      "low": 61.15,
-      "close": 61.18
+      "open": 60.14,
+      "high": 60.2,
+      "low": 59.92,
+      "close": 59.98
     },
     {
       "hour": 4,
-      "open": 61.18,
-      "high": 61.48,
-      "low": 61.03,
-      "close": 61.37
+      "open": 59.98,
+      "high": 60.08,
+      "low": 59.74,
+      "close": 59.88
     },
     {
       "hour": 5,
-      "open": 61.37,
-      "high": 61.39,
-      "low": 61.05,
-      "close": 61.29
+      "open": 59.88,
+      "high": 60.03,
+      "low": 59.82,
+      "close": 59.84
     },
     {
       "hour": 6,
-      "open": 61.29,
-      "high": 61.45,
-      "low": 61.02,
-      "close": 61.03
+      "open": 59.84,
+      "high": 60.22,
+      "low": 59.83,
+      "close": 60.18
     },
     {
       "hour": 7,
-      "open": 61.03,
-      "high": 61.3,
-      "low": 60.75,
-      "close": 60.99
+      "open": 60.18,
+      "high": 60.23,
+      "low": 60.02,
+      "close": 60.14
     },
     {
       "hour": 8,
-      "open": 60.99,
-      "high": 61.05,
-      "low": 60.67,
-      "close": 60.74
+      "open": 60.14,
+      "high": 60.34,
+      "low": 60.08,
+      "close": 60.24
     },
     {
       "hour": 9,
-      "open": 60.74,
-      "high": 60.9,
-      "low": 60.29,
-      "close": 60.64
+      "open": 60.24,
+      "high": 61,
+      "low": 60.23,
+      "close": 60.63
     },
     {
       "hour": 10,
-      "open": 60.64,
-      "high": 60.92,
+      "open": 60.63,
+      "high": 61.01,
       "low": 60.55,
-      "close": 60.75
+      "close": 60.94
     },
     {
       "hour": 11,
-      "open": 60.75,
-      "high": 61.44,
-      "low": 60.71,
-      "close": 61.39
+      "open": 60.94,
+      "high": 61.05,
+      "low": 60.63,
+      "close": 60.67
     },
     {
       "hour": 12,
-      "open": 61.39,
-      "high": 62.73,
-      "low": 61.19,
-      "close": 62.49
+      "open": 60.67,
+      "high": 60.83,
+      "low": 60.49,
+      "close": 60.69
     },
     {
       "hour": 13,
-      "open": 62.49,
-      "high": 62.85,
-      "low": 62.23,
-      "close": 62.68
+      "open": 60.69,
+      "high": 61.18,
+      "low": 60.69,
+      "close": 60.98
     },
     {
       "hour": 14,
-      "open": 62.68,
-      "high": 63.07,
-      "low": 61.34,
-      "close": 61.54
+      "open": 60.98,
+      "high": 61.06,
+      "low": 60.01,
+      "close": 60.39
     },
     {
       "hour": 15,
-      "open": 61.54,
-      "high": 61.59,
-      "low": 59.8,
-      "close": 59.85
+      "open": 60.39,
+      "high": 60.79,
+      "low": 60.38,
+      "close": 60.53
     },
     {
       "hour": 16,
-      "open": 59.85,
-      "high": 59.93,
-      "low": 59,
-      "close": 59.33
+      "open": 60.53,
+      "high": 61.06,
+      "low": 60.49,
+      "close": 60.74
     },
     {
       "hour": 17,
-      "open": 59.33,
-      "high": 59.58,
-      "low": 59.15,
-      "close": 59.35
+      "open": 60.74,
+      "high": 61.29,
+      "low": 60.7,
+      "close": 60.94
     },
     {
       "hour": 18,
-      "open": 59.35,
-      "high": 59.47,
-      "low": 59.03,
-      "close": 59.13
+      "open": 60.94,
+      "high": 60.96,
+      "low": 60.6,
+      "close": 60.62
     },
     {
       "hour": 19,
-      "open": 59.13,
-      "high": 59.48,
-      "low": 59.09,
-      "close": 59.46
+      "open": 60.62,
+      "high": 60.93,
+      "low": 60.5,
+      "close": 60.74
     },
     {
       "hour": 20,
-      "open": 59.46,
-      "high": 59.51,
-      "low": 59.22,
-      "close": 59.49
+      "open": 60.74,
+      "high": 60.81,
+      "low": 60.22,
+      "close": 60.47
     },
     {
       "hour": 21,
-      "open": 59.49,
-      "high": 60.07,
-      "low": 59.49,
-      "close": 59.94
+      "open": 60.47,
+      "high": 60.48,
+      "low": 58.91,
+      "close": 59.44
     },
     {
       "hour": 22,
-      "open": 59.94,
-      "high": 60.47,
-      "low": 59.86,
-      "close": 60.1
+      "open": 59.44,
+      "high": 59.6,
+      "low": 58.53,
+      "close": 58.89
     },
     {
       "hour": 23,
-      "open": 60.1,
-      "high": 60.1,
-      "low": 59.59,
-      "close": 59.77
+      "open": 58.89,
+      "high": 58.97,
+      "low": 58.3,
+      "close": 58.58
     }
   ],
   "survival": [
@@ -258,11 +258,11 @@
       "room": 0.015,
       "long": {
         "liquidated": true,
-        "hourUtc": 16
+        "hourUtc": 22
       },
       "short": {
         "liquidated": true,
-        "hourUtc": 0
+        "hourUtc": 9
       }
     },
     {
@@ -270,18 +270,18 @@
       "room": 0.005,
       "long": {
         "liquidated": true,
-        "hourUtc": 15
+        "hourUtc": 1
       },
       "short": {
         "liquidated": true,
-        "hourUtc": 0
+        "hourUtc": 2
       }
     }
   ],
   "survival90": {
     "days": 90,
-    "from": "2026-10-03",
-    "to": "2026-12-31",
+    "from": "2026-10-04",
+    "to": "2027-01-01",
     "rows": [
       {
         "leverage": 2,
@@ -335,20 +335,20 @@
         "leverage": 50,
         "room": 0.015,
         "long": {
-          "days": 62,
-          "share": 0.6888888888888889
+          "days": 63,
+          "share": 0.7
         },
         "short": {
-          "days": 52,
-          "share": 0.5777777777777777
+          "days": 53,
+          "share": 0.5888888888888889
         }
       },
       {
         "leverage": 100,
         "room": 0.005,
         "long": {
-          "days": 82,
-          "share": 0.9111111111111111
+          "days": 83,
+          "share": 0.9222222222222223
         },
         "short": {
           "days": 76,
@@ -359,62 +359,55 @@
   },
   "funding": {
     "latest": {
-      "time": "2026-12-31T16:00:00.000Z",
+      "time": "2027-01-01T16:00:00.000Z",
       "rate": 0.0001
     },
     "settlements7d": 21,
-    "sum7d": 0.0009236600000000002,
-    "average7d": 0.000043983809523809534,
+    "sum7d": 0.0008138000000000002,
+    "average7d": 0.00003875238095238096,
     "notional": 1000,
-    "costPerDay": 0.13195142857142858,
-    "costPer30Days": 3.9585428571428576
+    "costPerDay": 0.11625714285714289,
+    "costPer30Days": 3.487714285714287
   },
   "openInterest": {
     "unit": "SOL",
     "latest": {
-      "time": "2027-01-01T00:00:00.000Z",
-      "value": 5383534.4
+      "time": "2027-01-02T00:00:00.000Z",
+      "value": 5391482.9
     },
     "weekAgo": {
-      "time": "2026-12-25T00:00:00.000Z",
-      "value": 5433520.4
+      "time": "2026-12-26T00:00:00.000Z",
+      "value": 5480039.5
     },
-    "change7d": -0.009199560564822762
+    "change7d": -0.016159847023000405
   },
   "ratio": {
     "latest": {
-      "time": "2027-01-01T00:00:00.000Z",
-      "buyRatio": 0.785,
-      "sellRatio": 0.215,
-      "longShort": 3.6511627906976747
+      "time": "2027-01-02T00:00:00.000Z",
+      "buyRatio": 0.7784,
+      "sellRatio": 0.2216,
+      "longShort": 3.512635379061372
     },
     "weekAgo": {
-      "time": "2026-12-25T00:00:00.000Z",
-      "buyRatio": 0.7677,
-      "sellRatio": 0.2323,
-      "longShort": 3.3047783039173484
+      "time": "2026-12-26T00:00:00.000Z",
+      "buyRatio": 0.7717,
+      "sellRatio": 0.2283,
+      "longShort": 3.3802014892685066
     },
-    "longShareChange7d": 0.017299999999999982,
-    "longShortChange7d": 0.3463844867803263
+    "longShareChange7d": 0.006699999999999928,
+    "longShortChange7d": 0.1324338897928654
   },
   "atFetch": {
-    "time": "2027-01-01T00:20:08.771Z",
-    "lastPrice": 60,
-    "markPrice": 60.002,
-    "fundingRate": 0.00004644,
-    "nextFundingTime": "2027-01-01T08:00:00.000Z",
-    "openInterest": 5407636.5,
-    "openInterestValue": 324469005.27
+    "time": "2027-01-02T00:20:08.753Z",
+    "lastPrice": 57.67,
+    "markPrice": 57.67,
+    "fundingRate": -0.00019703,
+    "nextFundingTime": "2027-01-02T08:00:00.000Z",
+    "openInterest": 5256966.7,
+    "openInterestValue": 303169269.59
   },
   "history": {
     "daily": [
-      {
-        "date": "2026-10-03",
-        "open": 118.55,
-        "high": 120.05,
-        "low": 118.44,
-        "close": 119.55
-      },
       {
         "date": "2026-10-04",
         "open": 119.55,
@@ -1037,14 +1030,16 @@
         "high": 63.07,
         "low": 59,
         "close": 59.77
+      },
+      {
+        "date": "2027-01-01",
+        "open": 59.77,
+        "high": 61.29,
+        "low": 58.3,
+        "close": 58.58
       }
     ],
     "funding": [
-      {
-        "date": "2026-12-02",
-        "settlements": 3,
-        "sum": -0.00004329
-      },
       {
         "date": "2026-12-03",
         "settlements": 3,
@@ -1189,13 +1184,14 @@
         "date": "2026-12-31",
         "settlements": 3,
         "sum": 0.00028367
+      },
+      {
+        "date": "2027-01-01",
+        "settlements": 3,
+        "sum": 0.00011988
       }
     ],
     "openInterest": [
-      {
-        "time": "2026-12-03T00:00:00.000Z",
-        "value": 5347748.09999999
-      },
       {
         "time": "2026-12-04T00:00:00.000Z",
         "value": 5503818.8
@@ -1311,14 +1307,13 @@
       {
         "time": "2027-01-01T00:00:00.000Z",
         "value": 5383534.4
+      },
+      {
+        "time": "2027-01-02T00:00:00.000Z",
+        "value": 5391482.9
       }
     ],
     "ratio": [
-      {
-        "time": "2026-12-03T00:00:00.000Z",
-        "buyRatio": 0.7932,
-        "sellRatio": 0.2068
-      },
       {
         "time": "2026-12-04T00:00:00.000Z",
         "buyRatio": 0.8016,
@@ -1463,6 +1458,11 @@
         "time": "2027-01-01T00:00:00.000Z",
         "buyRatio": 0.785,
         "sellRatio": 0.215
+      },
+      {
+        "time": "2027-01-02T00:00:00.000Z",
+        "buyRatio": 0.7784,
+        "sellRatio": 0.2216
       }
     ]
   }
